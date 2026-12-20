@@ -1,17 +1,24 @@
 # Kontribusi
 
-## Alur
-1. Buat branch dari `main` (`feat/...`, `fix/...`).
-2. Kerjakan perubahan + test.
-3. Jalankan formatter/linter dan test lokal hingga hijau.
-4. Buka Pull Request (isi template). CI harus lolos.
-5. Squash merge dengan pesan Conventional Commits.
+Salin dari `AGENTS.md` (Project Bootstrap):
 
-## Definisi Selesai (DoD)
-`kode + test → formatter → entri CHANGELOG → update STATUS.md → ADR bila ada keputusan → npm run hub:report`.
+1. Baca `STATUS.md`, `PRD.md`, `docs/adr/`, dan ekor `CHANGELOG.md`.
+2. Ikuti DoD: `kode → test → formatter → entri CHANGELOG → update STATUS → ADR bila keputusan → npm run hub:report`.
+3. Mulai fase: tandai baris fase di `STATUS.md` menjadi 🔄, lalu `npm run hub:report`. Fase selesai: tandai ✅ lalu `npm run hub:report` lagi.
+4. Conventional Commits; jangan commit rahasia (`.env` di-ignore).
+5. Setiap route/endpoint ber-mutasi harus punya test; situs statis diverifikasi oleh `tests/site.rs`.
+6. Deploy ke k3s + ArgoCD (bukan EasyPanel). Manifest di `apps/prestasi-inovasi-personal/prestasi-inovasi-personal-dev.yaml`.
+7. Build image hanya di PC lokal (`deploy/build-push.ps1`); jangan build di server.
+8. Pelaporkan progres ke hub portofolio: `npm run hub:report`.
 
-## Konvensi commit
-[Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
+## Perintah penting
 
-## Rahasia
-Jangan pernah commit `.env` atau kredensial. Gunakan `.env.example` / `.env.production.example`.
+```powershell
+. .\.tools\env.ps1
+.\.tools\zola\zola.exe build
+.\.tools\zola\zola.exe check --skip-external-links
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+npm run hub:report
+```

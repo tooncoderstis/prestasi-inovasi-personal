@@ -1,7 +1,7 @@
-//! Server HTTP untuk Portofolio Inovasi BPS Bengkulu Tengah.
+//! Server HTTP untuk situs Prestasi & Inovasi M. Yais.
 //!
 //! Menyajikan hasil build Zola (`STATIC_DIR`) sebagai situs statis, dengan
-//! `/healthz`, header keamanan, dan halaman 404 kustom.
+//! `/healthz`, header keamanan, redirect domain lama, dan halaman 404 kustom.
 
 use std::{
     path::{Path, PathBuf},
@@ -25,7 +25,11 @@ style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.co
 script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; \
 form-action 'self'; frame-ancestors 'none'";
 
-const SERVICE_NAME: &str = "portofolio-inovasi-bps";
+const SERVICE_NAME: &str = "prestasi-inovasi-personal";
+const CANONICAL_HOST: &str = "m-prestasi-inovasi-personal.hgteop.easypanel.host";
+const LEGACY_HOST: &str = "m-inovasi-bps.hgteop.easypanel.host";
+/// Untuk berkas PDF: hanya framing same-origin yang diizinkan (pratinjau inline).
+const PDF_CONTENT_SECURITY_POLICY: &str = "frame-ancestors 'self'";
 
 #[derive(Clone)]
 struct AppState {
@@ -65,6 +69,12 @@ async fn healthz(State(state): State<AppState>) -> Response {
 
 async fn serve_static(State(state): State<AppState>, request: Request<Body>) -> Response {
     let method = request.method().clone();
+    if method == Method::GET || method == Method::HEAD {
+        if let Some(response) = legacy_host_redirect(request.headers(), request.uri()) {
+            return response;
+        }
+    }
+
     if method != Method::GET && method != Method::HEAD {
         let mut response = (StatusCode::METHOD_NOT_ALLOWED, "Method Not Allowed").into_response();
         response
@@ -83,6 +93,40 @@ async fn serve_static(State(state): State<AppState>, request: Request<Body>) -> 
     }
 
     not_found_response(&state.static_dir, head_only).await
+}
+
+/// Alihkan permintaan dari domain lama ke domain kanonik dengan path yang sama.
+fn legacy_host_redirect(headers: &HeaderMap, uri: &axum::http::Uri) -> Option<Response> {
+    let host = headers
+        .get(header::HOST)
+        .and_then(|value| value.to_str().ok())
+        .or_else(|| {
+            headers
+                .get("x-forwarded-host")
+                .and_then(|value| value.to_str().ok())
+                .and_then(|value| value.split(',').next())
+        })?
+        .trim()
+        .to_ascii_lowercase();
+
+    if host != LEGACY_HOST && !host.starts_with(&format!("{LEGACY_HOST}:")) {
+        return None;
+    }
+
+    let path_and_query = uri
+        .path_and_query()
+        .map(|value| value.as_str())
+        .unwrap_or("/");
+    let location = format!("https://{CANONICAL_HOST}{path_and_query}");
+    let mut response = Response::new(Body::empty());
+    *response.status_mut() = StatusCode::MOVED_PERMANENTLY;
+    let response_headers = response.headers_mut();
+    if let Ok(value) = HeaderValue::from_str(&location) {
+        response_headers.insert(header::LOCATION, value);
+    }
+    response_headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    apply_security_headers(response_headers);
+    Some(response)
 }
 
 /// Pisahkan path URL menjadi segmen aman. Menolak `..`, backslash, NUL, dan `:`.
@@ -147,6 +191,7 @@ fn content_type_for(path: &Path) -> String {
         "xml" => "application/xml; charset=utf-8".to_string(),
         "txt" => "text/plain; charset=utf-8".to_string(),
         "svg" => "image/svg+xml".to_string(),
+        "pdf" => "application/pdf".to_string(),
         "png" => "image/png".to_string(),
         "jpg" | "jpeg" => "image/jpeg".to_string(),
         "webp" => "image/webp".to_string(),
@@ -164,6 +209,11 @@ async fn file_response(file: &Path, head_only: bool) -> Option<Response> {
         .extension()
         .and_then(|ext| ext.to_str())
         .map(|ext| ext.eq_ignore_ascii_case("html"))
+        .unwrap_or(false);
+    let is_pdf = file
+        .extension()
+        .and_then(|ext| ext.to_str())
+        .map(|ext| ext.eq_ignore_ascii_case("pdf"))
         .unwrap_or(false);
 
     let length = bytes.len();
@@ -192,6 +242,22 @@ async fn file_response(file: &Path, head_only: bool) -> Option<Response> {
         }),
     );
     apply_security_headers(headers);
+
+    if is_pdf {
+        headers.insert("x-frame-options", HeaderValue::from_static("SAMEORIGIN"));
+        headers.insert(
+            header::CONTENT_SECURITY_POLICY,
+            HeaderValue::from_static(PDF_CONTENT_SECURITY_POLICY),
+        );
+        let filename = file
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("bukti-dukung.pdf")
+            .replace(['"', '\\', '\r', '\n'], "");
+        if let Ok(value) = HeaderValue::from_str(&format!("inline; filename=\"{filename}\"")) {
+            headers.insert(header::CONTENT_DISPOSITION, value);
+        }
+    }
 
     Some(response)
 }

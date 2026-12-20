@@ -1,18 +1,18 @@
-# PRD: Portofolio Inovasi BPS Bengkulu Tengah
+# PRD: Prestasi & Inovasi M. Yais
 
-**Status**: dikembangkan — rilis 0.1.0 sedang disusun.
-**Versi dokumen**: 0.1
+**Status**: revisi personal branding (0.2.0) diterapkan.
+**Versi dokumen**: 0.2
 **Terkait**: `STATUS.md`, `CHANGELOG.md`, `docs/adr/`
 
 > Dokumen ini menjawab **apa & kenapa**. Progres ada di `STATUS.md`, riwayat rilis di `CHANGELOG.md`, keputusan teknis di `docs/adr/`.
 
 ## 1. Ringkasan Produk
 
-BPS Kabupaten Bengkulu Tengah memiliki tiga inovasi digital yang mendukung pembinaan statistik sektoral: **Simdasi KCDA** (portal data Kecamatan Dalam Angka), **DatVisualizer** (tool dashboard dari Google Spreadsheet), dan **PSS Bengkulu Tengah** (platform e-learning & monitoring pembinaan statistik sektoral). Saat ini ketiganya tersebar sebagai aplikasi terpisah tanpa satu etalase yang menceritakan nilai, fitur, dan dampaknya.
+**M. Yais** (BPS Kabupaten Bengkulu Tengah) memiliki dua prestasi dan tiga inovasi digital pada 2026 yang mendukung pembinaan statistik sektoral: **Simdasi KCDA** (portal data Kecamatan Dalam Angka), **DatVisualizer** (tool dashboard dari Google Spreadsheet), dan **PSS Bengkulu Tengah** (platform e-learning & monitoring pembinaan statistik sektoral).
 
-Portofolio Inovasi BPS adalah **situs web statis** berbahasa Indonesia yang menampilkan ketiga inovasi tersebut: satu halaman beranda, satu halaman ringkasan tiga inovasi yang ringkas dan menarik, serta satu halaman detail untuk tiap inovasi (narasi, fitur unggulan, alur kerja, dan galeri screenshot). Setiap halaman detail menautkan langsung ke aplikasi live-nya.
+Prestasi & Inovasi M. Yais adalah **portofolio personal berbasis situs web statis** berbahasa Indonesia. Beranda `/` menjadi portofolio prestasi: (1) **Petugas Pelayanan Terbaik PST BPS Kabupaten Bengkulu Tengah Semester II 2025** dengan pratinjau PDF inline + tombol unduh bukti dukung, dan (2) **Membuat 3 inovasi pada tahun 2026** dengan informasi ringkas dan tombol ke beranda inovasi. Beranda inovasi lama berada di `/inovasi-2026/`; tersedia halaman ringkasan `/inovasi/` dan satu halaman detail untuk tiap inovasi (fokus fungsi & manfaat, menegaskan karya 2026). Setiap halaman detail menautkan langsung ke aplikasi live-nya.
 
-Untuk siapa: pimpinan dan pegawai BPS, OPD Kabupaten Bengkulu Tengah, publik, serta calon mitra/kolaborator yang ingin memahami inovasi secara cepat.
+Untuk siapa: pimpinan dan pegawai BPS, OPD Kabupaten Bengkulu Tengah, publik, serta calon mitra/kolaborator yang ingin memahami prestasi dan inovasi M. Yais secara cepat.
 
 ## 2. Prinsip Desain Utama
 
@@ -36,14 +36,20 @@ FASE 1 -> Fondasi & scaffold (dokumen, agen, repo, CI)
 FASE 1 -> Server Rust Axum + pipeline build Zola
 FASE 1 -> Desain: beranda, halaman ringkasan 3 inovasi, 3 halaman detail
 FASE 1 -> Deploy (GHCR + EasyPanel via MCP) & hub portofolio
+FASE 2 -> Revisi personal branding: beranda prestasi M. Yais, PDF bukti dukung, pindah beranda inovasi ke `/inovasi-2026/`, rename project & layanan
 BACKLOG -> Dwibahasa (ID/EN), halaman tentang/kontak terpisah, pencarian, analitik privasi
 ```
 
-### 4.1 Beranda (`/`)
-- Hero dengan judul, ringkasan nilai, dan CTA "Jelajahi inovasi" ke `/inovasi/`.
-- Tiga kartu inovasi (dapat diklik ke detail) dengan screenshot utama, tagline, dan 3 sorotan.
-- Bagian "Benang merah" yang menghubungkan ketiga inovasi.
-- **Acceptance criteria**: tautan ke `/inovasi/` dan ketiga halaman detail ada; tampil baik pada 375 px, 768 px, 1440 px.
+### 4.1 Beranda prestasi personal (`/`)
+- Hero personal M. Yais dan kartu profil berisi ringkasan dua prestasi.
+- Kartu prestasi 1: **Petugas Pelayanan Terbaik PST BPS Kabupaten Bengkulu Tengah Semester II 2025** — pratinjau PDF inline, tombol unduh, tautan cadangan buka PDF di tab baru.
+- Kartu prestasi 2: **Membuat 3 inovasi pada tahun 2026** — informasi ringkas (judul, ringkasan, tiga inovasi, angka pendukung) dan tombol utama ke `/inovasi-2026/`.
+- **Acceptance criteria**: tepat 2 kartu prestasi; iframe PDF memuat bukti dukung dan tombol `download` tersedia; tombol 3 inovasi menuju `/inovasi-2026/`; tampil baik pada 375 px, 768 px, 1440 px tanpa overflow.
+
+### 4.1a Beranda inovasi 2026 (`/inovasi-2026/`)
+- Konten dan tata letak beranda inovasi lama dipertahankan: hero + dek tiga inovasi, tiga kartu inovasi, benang merah, CTA ringkasan.
+- Copy menegaskan bahwa ketiganya adalah karya M. Yais pada 2026.
+- **Acceptance criteria**: 3 kartu inovasi & 3 dek tampil; tautan ke `/inovasi/` dan ketiga detail ada.
 
 ### 4.2 Halaman ringkasan inovasi (`/inovasi/`)
 - Menampilkan tepat tiga kartu banner besar, sangat ringkas namun menarik (nomor, nama, satu kalimat nilai, sorotan, cuplikan screenshot, warna aksen).
@@ -58,8 +64,10 @@ BACKLOG -> Dwibahasa (ID/EN), halaman tentang/kontak terpisah, pencarian, analit
 
 ### 4.4 Server & deployment
 - Binary Rust (Axum) menyajikan hasil build Zola (`STATIC_DIR`), `/healthz`, header keamanan, kompresi gzip, halaman 404 kustom.
-- Image dibangun **di PC lokal** lalu di-push ke `ghcr.io/tooncoderstis/portofolio-inovasi-bps`; EasyPanel hanya pull image (tanpa build di server).
-- **Acceptance criteria**: `https://m-inovasi-bps.hgteop.easypanel.host/healthz` → 200; beranda & semua halaman → 200.
+- Berkas `.pdf` dikirim `application/pdf` dengan `Content-Disposition: inline`, `X-Frame-Options: SAMEORIGIN`, dan CSP `frame-ancestors 'self'`; halaman HTML tetap `DENY` + `frame-ancestors 'none'`.
+- Permintaan dengan host lama `m-inovasi-bps.hgteop.easypanel.host` dialihkan 301 ke domain kanonik dengan path + query yang sama.
+- Image dibangun **di PC lokal** lalu di-push ke `ghcr.io/tooncoderstis/prestasi-inovasi-personal`; EasyPanel hanya pull image (tanpa build di server).
+- **Acceptance criteria**: `https://m-prestasi-inovasi-personal.hgteop.easypanel.host/healthz` → 200; beranda, beranda inovasi, ringkasan, 3 detail, dan PDF → 200; domain lama → 301.
 
 ## 5. Model Data
 
@@ -92,7 +100,7 @@ Relasi: section `inovasi/_index.md` memiliki 3 halaman; beranda & halaman ringka
 
 | Area | Metrik | Target |
 |---|---|---|
-| Kelengkapan | Halaman yang terbit | 5 (beranda, ringkasan, 3 detail) |
+| Kelengkapan | Halaman yang terbit | 6 (beranda prestasi, beranda inovasi 2026, ringkasan, 3 detail) + PDF bukti dukung |
 | Kualitas | Link internal rusak | 0 |
 | Kualitas | Test otomatis (`cargo test`) | Semua lolos |
 | Akses | Waktu muat beranda (lokal) | < 1 dtk tanpa cache |
@@ -125,8 +133,9 @@ Relasi: section `inovasi/_index.md` memiliki 3 halaman; beranda & halaman ringka
 | # | Pertanyaan | Keputusan |
 |---|---|---|
 | 1 | Stack | Zola (SSG Rust) + server Rust Axum, tanpa nginx — ADR-0001, ADR-0002 |
-| 2 | Jumlah halaman | 5: beranda, ringkasan (`/inovasi/`), 3 detail |
-| 3 | Target deploy | EasyPanel project `m-inovasi-bps`, domain `m-inovasi-bps.hgteop.easypanel.host`, image GHCR |
+| 2 | Jumlah halaman | 6: beranda prestasi (`/`), beranda inovasi 2026 (`/inovasi-2026/`), ringkasan (`/inovasi/`), 3 detail |
+| 3 | Target deploy | Kubernetes k3s + ArgoCD (ADR-0005), bukan EasyPanel. Image `ghcr.io/tooncoderstis/prestasi-inovasi-personal:0.2.1`, manifest `apps/prestasi-inovasi-personal/prestasi-inovasi-personal-dev.yaml`, Argo CD `aasa-k3s-apps`, nodeSelector `env: dev` (node `aasadevid`, IP `149.41.205.34`), domain `prestasi-inovasi-personal.aasa.web.id` via Cloudflare. |
 | 4 | Bahasa | Indonesia |
 | 5 | Build image | Lokal (PC), bukan di server |
 | 6 | Pelaporan progres | Hub portofolio via `npm run hub:report` |
+| 7 | Personal branding | Beranda `/` = portofolio prestasi M. Yais; inovasi 2026 di `/inovasi-2026/` — ADR-0004 |

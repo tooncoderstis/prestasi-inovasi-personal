@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://m-inovasi-bps.hgteop.easypanel.host/sitemap.xml
+Sitemap: https://m-prestasi-inovasi-personal.hgteop.easypanel.host/sitemap.xml

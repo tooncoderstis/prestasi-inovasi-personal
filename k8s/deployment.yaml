@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prestasi-inovasi-personal
+  labels:
+    app: prestasi-inovasi-personal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prestasi-inovasi-personal
+  template:
+    metadata:
+      labels:
+        app: prestasi-inovasi-personal
+    spec:
+      containers:
+        - name: prestasi-inovasi-personal
+          image: ghcr.io/tooncoderstis/prestasi-inovasi-personal:0.2.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+          env:
+            - name: PORT
+              value: "8080"
+            - name: STATIC_DIR
+              value: /app/static
+            - name: APP_VERSION
+              value: "0.2.1"
+            - name: TZ
+              value: "Asia/Jakarta"
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001

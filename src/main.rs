@@ -1,4 +1,4 @@
-//! Entrypoint server Portofolio Inovasi BPS Bengkulu Tengah.
+//! Entrypoint server Prestasi & Inovasi M. Yais.
 
 use std::{
     env,
@@ -9,9 +9,9 @@ use std::{
     time::Duration,
 };
 
-use portofolio_inovasi_bps::build_router;
+use prestasi_inovasi_personal::build_router;
 
-const SERVICE_NAME: &str = "portofolio-inovasi-bps";
+const SERVICE_NAME: &str = "prestasi-inovasi-personal";
 const DEFAULT_PORT: u16 = 8080;
 
 #[tokio::main]

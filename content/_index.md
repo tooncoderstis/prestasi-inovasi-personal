@@ -1,4 +1,4 @@
 +++
 title = "Beranda"
-template = "index.html"
+template = "beranda.html"
 +++

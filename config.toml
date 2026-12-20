@@ -1,6 +1,6 @@
-base_url = "https://m-inovasi-bps.hgteop.easypanel.host"
-title = "Portofolio Inovasi BPS Bengkulu Tengah"
-description = "Tiga inovasi digital untuk pembinaan statistik sektoral yang lebih bermakna di Kabupaten Bengkulu Tengah: Simdasi KCDA, DatVisualizer, dan PSS Bengkulu Tengah."
+base_url = "https://m-prestasi-inovasi-personal.hgteop.easypanel.host"
+title = "Prestasi & Inovasi M. Yais"
+description = "Portofolio prestasi dan tiga inovasi digital M. Yais pada 2026 untuk pembinaan statistik sektoral di Kabupaten Bengkulu Tengah: Simdasi KCDA, DatVisualizer, dan PSS Bengkulu Tengah."
 default_language = "id"
 generate_feeds = false
 build_search_index = false
@@ -10,7 +10,8 @@ minify_html = true
 smart_punctuation = true
 
 [extra]
+nama = "M. Yais"
 instansi = "BPS Kabupaten Bengkulu Tengah"
 singkatan = "BPS Bengkulu Tengah"
 tahun = "2026"
-tagline = "Tiga inovasi digital untuk pembinaan statistik sektoral yang lebih bermakna."
+tagline = "Prestasi dan tiga inovasi digital M. Yais pada 2026 untuk pembinaan statistik sektoral yang lebih bermakna."

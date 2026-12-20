@@ -1,8 +1,8 @@
 {
-  "name": "portofolio-inovasi-bps",
-  "version": "0.1.0",
+  "name": "prestasi-inovasi-personal",
+  "version": "0.2.0",
   "private": true,
-  "description": "Portofolio inovasi BPS Kabupaten Bengkulu Tengah (situs statis Zola + server Rust Axum)",
+  "description": "Portofolio prestasi dan inovasi M. Yais, BPS Kabupaten Bengkulu Tengah (situs statis Zola + server Rust Axum)",
   "scripts": {
     "hub:report": "node scripts/hub-report.mjs"
   }

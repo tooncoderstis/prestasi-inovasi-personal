@@ -1,17 +1,13 @@
 * text=auto eol=lf
 
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.gif binary
-*.ico binary
-*.pdf binary
-*.woff binary
-*.woff2 binary
+*.rs linguist-language=Rust
+*.toml linguist-language=TOML
+*.html linguist-language=HTML
+*.css linguist-language=CSS
+*.js linguist-language=JavaScript
+*.md linguist-language=Markdown
+*.yaml linguist-language=YAML
+*.yml linguist-language=YAML
 
-*.md diff=markdown
-*.rs text eol=lf
-*.toml text eol=lf
-*.html text eol=lf
-*.css text eol=lf
-*.js text eol=lf
+docs/adr/0000-template.md linguist-generated=false
+.k8s-manifests* linguist-generated=false

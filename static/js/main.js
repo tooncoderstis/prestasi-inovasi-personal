@@ -1,4 +1,4 @@
-/* Portofolio Inovasi BPS — interaksi ringan tanpa dependensi */
+/* Prestasi & Inovasi M. Yais — interaksi ringan tanpa dependensi */
 (function () {
   "use strict";
 

@@ -45,10 +45,10 @@ RUN apt-get update \
     && useradd --system --uid 10001 --create-home --shell /usr/sbin/nologin app
 
 WORKDIR /app
-COPY --from=builder /build/target/release/portofolio-inovasi-bps /usr/local/bin/portofolio-inovasi-bps
+COPY --from=builder /build/target/release/prestasi-inovasi-personal /usr/local/bin/prestasi-inovasi-personal
 COPY --from=site /site /app/static
 
-ARG APP_VERSION=0.1.0
+ARG APP_VERSION=0.2.0
 ENV PORT=8080 \
     STATIC_DIR=/app/static \
     APP_VERSION=${APP_VERSION} \
@@ -58,6 +58,6 @@ USER app
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD ["/usr/local/bin/portofolio-inovasi-bps", "--healthcheck"]
+    CMD ["/usr/local/bin/prestasi-inovasi-personal", "--healthcheck"]
 
-CMD ["/usr/local/bin/portofolio-inovasi-bps"]
+CMD ["/usr/local/bin/prestasi-inovasi-personal"]

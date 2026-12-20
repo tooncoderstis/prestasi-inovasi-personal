@@ -1,6 +1,6 @@
 # Dokumentasi
 
-Indeks dokumen proyek Portofolio Inovasi BPS Bengkulu Tengah.
+Indeks dokumen proyek Prestasi & Inovasi M. Yais.
 
 | Dokumen | Isi |
 |---|---|
@@ -13,9 +13,9 @@ Indeks dokumen proyek Portofolio Inovasi BPS Bengkulu Tengah.
 
 ## Struktur singkat
 
-- `content/` — konten Zola (beranda, ringkasan `/inovasi/`, 3 halaman inovasi).
-- `templates/` — template Tera (`base.html`, `index.html`, `inovasi-list.html`, `inovasi-page.html`, `404.html`).
-- `static/` — CSS, JS, favicon, screenshot (`static/screenshoot/`).
+- `content/` — konten Zola (beranda prestasi `/`, beranda inovasi `/inovasi-2026/`, ringkasan `/inovasi/`, 3 halaman inovasi).
+- `templates/` — template Tera (`base.html`, `beranda.html`, `inovasi-home.html`, `inovasi-list.html`, `inovasi-page.html`, `404.html`).
+- `static/` — CSS, JS, favicon, screenshot (`static/screenshoot/`), bukti dukung PDF (`static/bukti-dukung-prestasi/`).
 - `src/` — server Rust Axum (`lib.rs` + `main.rs`).
 - `tests/` — test integrasi situs (`site.rs`, butuh Zola) dan server (`server.rs`).
 - `deploy/` — `build-push.ps1` (build image di PC lokal + push GHCR).

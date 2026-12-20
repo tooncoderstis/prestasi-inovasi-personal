@@ -1,5 +1,5 @@
 param(
-    [string]$Image = "ghcr.io/tooncoderstis/portofolio-inovasi-bps",
+    [string]$Image = "ghcr.io/tooncoderstis/prestasi-inovasi-personal",
     [string]$Tag = "latest",
     [switch]$Push,
     [switch]$AlsoLatest
@@ -14,7 +14,7 @@ $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 try {
     $full = "${Image}:${Tag}"
-    $repoUrl = "https://github.com/tooncoderstis/portofolio-inovasi-bps"
+    $repoUrl = "https://github.com/tooncoderstis/prestasi-inovasi-personal"
 
     Write-Host "==> Building $full (linux/amd64)" -ForegroundColor Cyan
     docker build `

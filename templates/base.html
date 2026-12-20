@@ -19,15 +19,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=0.1.0">
-  <script src="/js/main.js?v=0.1.0" defer></script>
+  <link rel="stylesheet" href="/css/style.css?v=0.2.0">
+  <script src="/js/main.js?v=0.2.0" defer></script>
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <a class="skip-link" href="#konten">Lewati ke konten utama</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Portofolio Inovasi BPS Bengkulu Tengah — beranda">
+      <a class="brand" href="/" aria-label="Prestasi &amp; Inovasi M. Yais — beranda">
         <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
           <rect width="40" height="40" rx="12" fill="#12261f"/>
           <rect x="9" y="21" width="5" height="10" rx="1.6" fill="#f2b33d"/>
@@ -35,8 +35,8 @@
           <rect x="26" y="9" width="5" height="22" rx="1.6" fill="#3fb39a"/>
         </svg>
         <span class="brand-text">
-          <strong>Inovasi BPS</strong>
-          <span>Bengkulu Tengah</span>
+          <strong>M. Yais</strong>
+          <span>Prestasi &amp; Inovasi</span>
         </span>
       </a>
 
@@ -48,8 +48,12 @@
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </summary>
           <div class="nav-drop-menu">
-            <a class="nav-drop-item nav-drop-all" href="/inovasi/">
+            <a class="nav-drop-item nav-drop-all" href="/inovasi-2026/"{% if current_path == '/inovasi-2026/' %} aria-current="page"{% endif %}>
               <span class="nav-drop-num">✦</span>
+              <span><strong>Beranda Inovasi 2026</strong><small>Tiga inovasi dalam satu ekosistem</small></span>
+            </a>
+            <a class="nav-drop-item" href="/inovasi/"{% if current_path == '/inovasi/' %} aria-current="page"{% endif %}>
+              <span class="nav-drop-num">≡</span>
               <span><strong>Ringkasan inovasi</strong><small>Lihat ketiganya sekilas</small></span>
             </a>
             {% set nav_inovasi = get_section(path="inovasi/_index.md") %}
@@ -61,7 +65,7 @@
             {% endfor %}
           </div>
         </details>
-        <a class="nav-cta" href="/inovasi/">Lihat 3 inovasi <span aria-hidden="true">→</span></a>
+        <a class="nav-cta" href="/inovasi-2026/">Lihat 3 inovasi 2026 <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -73,7 +77,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand brand-light" href="/" aria-label="Beranda Portofolio Inovasi BPS Bengkulu Tengah">
+        <a class="brand brand-light" href="/" aria-label="Beranda Prestasi dan Inovasi M. Yais">
           <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
             <rect width="40" height="40" rx="12" fill="#f6f1e7"/>
             <rect x="9" y="21" width="5" height="10" rx="1.6" fill="#b45309"/>
@@ -81,16 +85,17 @@
             <rect x="26" y="9" width="5" height="22" rx="1.6" fill="#0f766e"/>
           </svg>
           <span class="brand-text">
-            <strong>Inovasi BPS</strong>
-            <span>Bengkulu Tengah</span>
+            <strong>M. Yais</strong>
+            <span>Prestasi &amp; Inovasi</span>
           </span>
         </a>
-        <p>Etalase tiga inovasi digital untuk pembinaan statistik sektoral yang lebih bermakna di Kabupaten Bengkulu Tengah.</p>
+        <p>Portofolio prestasi dan tiga inovasi digital yang saya buat pada 2026 untuk pembinaan statistik sektoral di Kabupaten Bengkulu Tengah.</p>
       </div>
 
       <nav class="footer-col" aria-label="Navigasi halaman">
         <h2>Halaman</h2>
         <a href="/">Beranda</a>
+        <a href="/inovasi-2026/">Beranda Inovasi 2026</a>
         <a href="/inovasi/">Ringkasan inovasi</a>
         {% set footer_inovasi = get_section(path="inovasi/_index.md") %}
         {% for p in footer_inovasi.pages %}
@@ -107,7 +112,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© {{ config.extra.tahun }} {{ config.extra.instansi }} · Portofolio Inovasi</span>
+      <span>© {{ config.extra.tahun }} {{ config.extra.instansi }} · Prestasi &amp; Inovasi M. Yais</span>
       <span>Dibangun dengan Zola &amp; Rust</span>
     </div>
   </footer>

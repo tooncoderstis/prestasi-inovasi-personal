@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Ringkasan Inovasi — {{ config.title }}{% endblock %}
-{% block description %}Ringkasan tiga inovasi BPS Kabupaten Bengkulu Tengah: Simdasi KCDA, DatVisualizer, dan PSS Bengkulu Tengah.{% endblock %}
+{% block description %}Ringkasan tiga inovasi yang dibuat M. Yais pada 2026: Simdasi KCDA, DatVisualizer, dan PSS Bengkulu Tengah.{% endblock %}
 
 {% block body_class %}page-ringkasan{% endblock %}
 
@@ -15,9 +15,9 @@
         <li aria-current="page">Inovasi</li>
       </ol>
     </nav>
-    <p class="eyebrow">Ringkasan inovasi</p>
+    <p class="eyebrow">Ringkasan inovasi · 2026</p>
     <h1 class="display display-sm">Tiga inovasi, <em>satu tarikan napas.</em></h1>
-    <p class="page-lead">Pilih kartu untuk melihat cerita lengkapnya — atau langsung buka aplikasinya. Setiap kartu mengarah ke halaman detail inovasi.</p>
+    <p class="page-lead">Tiga inovasi yang dibuat M. Yais pada 2026. Pilih kartu untuk melihat cerita lengkapnya — atau langsung buka aplikasinya. Setiap kartu mengarah ke halaman detail inovasi.</p>
   </div>
 </section>
 
@@ -58,10 +58,10 @@
     <div>
       <p class="eyebrow">Navigasi</p>
       <h2 class="h2 h2-sm">Mau membaca dari awal?</h2>
-      <p>Kembali ke beranda untuk melihat bagaimana ketiga inovasi terhubung, atau buka langsung aplikasi yang ingin Anda jelajahi.</p>
+      <p>Kembali ke beranda inovasi untuk melihat bagaimana ketiga inovasi terhubung, atau buka langsung aplikasi yang ingin Anda jelajahi.</p>
     </div>
     <div class="list-foot-actions">
-      <a class="btn btn-primary" href="/"><span aria-hidden="true">←</span> Kembali ke beranda</a>
+      <a class="btn btn-primary" href="/inovasi-2026/"><span aria-hidden="true">←</span> Kembali ke beranda inovasi</a>
       <div class="app-chips" aria-label="Tautan aplikasi">
         {% for p in inovasi.pages %}
         <a class="app-chip" data-accent="{{ p.extra.accent }}" href="{{ p.extra.app_url }}" target="_blank" rel="noopener">{{ p.title }} <span aria-hidden="true">↗</span></a>

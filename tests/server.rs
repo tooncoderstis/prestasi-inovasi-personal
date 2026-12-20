@@ -7,7 +7,7 @@ use axum::{
     http::{header, Request, StatusCode},
 };
 use http_body_util::BodyExt;
-use portofolio_inovasi_bps::build_router;
+use prestasi_inovasi_personal::build_router;
 use tempfile::TempDir;
 use tower::ServiceExt;
 
@@ -37,6 +37,12 @@ fn fixture() -> (TempDir, axum::Router) {
     fs::write(
         root.join("favicon.svg"),
         "<svg xmlns=\"http://www.w3.org/2000/svg\"/>",
+    )
+    .unwrap();
+    fs::create_dir_all(root.join("bukti-dukung-prestasi")).unwrap();
+    fs::write(
+        root.join("bukti-dukung-prestasi/contoh.pdf"),
+        b"%PDF-1.4\n%contoh\n",
     )
     .unwrap();
 
@@ -80,7 +86,7 @@ async fn healthz_mengembalikan_json_ok() {
     );
     let body = body_text(response).await;
     assert!(body.contains("\"status\":\"ok\""));
-    assert!(body.contains("\"service\":\"portofolio-inovasi-bps\""));
+    assert!(body.contains("\"service\":\"prestasi-inovasi-personal\""));
     assert!(body.contains("\"version\":\"test-1.0.0\""));
 }
 
@@ -118,6 +124,11 @@ async fn beranda_dan_halaman_detail_disajikan_dengan_header_keamanan() {
             .unwrap();
         assert!(csp.contains("default-src 'self'"));
         assert!(csp.contains("frame-ancestors 'none'"));
+        assert_eq!(
+            response.headers().get("x-frame-options").unwrap(),
+            "DENY",
+            "{uri}: halaman HTML tidak boleh di-frame"
+        );
 
         let body = body_text(response).await;
         assert!(body.contains(expected), "{uri}: isi tidak sesuai");
@@ -145,6 +156,79 @@ async fn aset_statis_punya_content_type_dan_cache() {
         let body = body_text(response).await;
         assert!(body.starts_with(expected_prefix), "{uri}: isi salah");
     }
+}
+
+#[tokio::test]
+async fn pdf_dapat_dipratinjau_inline_dari_origin_sendiri() {
+    let (_dir, router) = fixture();
+    let response = get(&router, "/bukti-dukung-prestasi/contoh.pdf").await;
+
+    assert_eq!(response.status(), StatusCode::OK);
+    assert_eq!(
+        response.headers().get(header::CONTENT_TYPE).unwrap(),
+        "application/pdf"
+    );
+    assert_eq!(
+        response.headers().get("x-frame-options").unwrap(),
+        "SAMEORIGIN"
+    );
+    assert_eq!(
+        response.headers().get("content-security-policy").unwrap(),
+        "frame-ancestors 'self'"
+    );
+    let disposition = response
+        .headers()
+        .get(header::CONTENT_DISPOSITION)
+        .unwrap()
+        .to_str()
+        .unwrap();
+    assert!(disposition.starts_with("inline;"));
+    assert!(disposition.contains("contoh.pdf"));
+    assert_eq!(
+        response.headers().get("x-content-type-options").unwrap(),
+        "nosniff"
+    );
+
+    let body = response.into_body().collect().await.unwrap().to_bytes();
+    assert!(body.starts_with(b"%PDF-1.4"));
+}
+
+#[tokio::test]
+async fn domain_lama_dialihkan_301_ke_domain_baru() {
+    let (_dir, router) = fixture();
+    let response = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/inovasi/?dari=lama")
+                .header(header::HOST, "m-inovasi-bps.hgteop.easypanel.host")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+
+    assert_eq!(response.status(), StatusCode::MOVED_PERMANENTLY);
+    assert_eq!(
+        response.headers().get(header::LOCATION).unwrap(),
+        "https://m-prestasi-inovasi-personal.hgteop.easypanel.host/inovasi/?dari=lama"
+    );
+
+    // Host kanonik tidak dialihkan.
+    let response = router
+        .oneshot(
+            Request::builder()
+                .uri("/")
+                .header(
+                    header::HOST,
+                    "m-prestasi-inovasi-personal.hgteop.easypanel.host",
+                )
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
 }
 
 #[tokio::test]

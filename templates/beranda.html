@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}M. Yais — Prestasi &amp; Inovasi{% endblock %}
+{% block description %}Portofolio prestasi M. Yais: Petugas Pelayanan Terbaik PST BPS Kabupaten Bengkulu Tengah Semester II 2025 dan pembuat tiga inovasi digital pada 2026.{% endblock %}
+{% block og_title %}M. Yais — Prestasi &amp; Inovasi{% endblock %}
+{% block og_description %}Portofolio prestasi M. Yais: Petugas Pelayanan Terbaik PST BPS Kabupaten Bengkulu Tengah Semester II 2025 dan pembuat tiga inovasi digital pada 2026.{% endblock %}
+{% block body_class %}page-beranda{% endblock %}
+
+{% block content %}
+{% set inovasi = get_section(path="inovasi/_index.md") %}
+{% set pdf_bukti = "/bukti-dukung-prestasi/2025-pemberian-penghargaan-petugas-layanan-pst-berprestasi.pdf" %}
+
+<section class="hero hero-personal">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Portofolio Prestasi &amp; Inovasi · {{ config.extra.instansi }}</p>
+      <h1 class="display">M. Yais. <em>Prestasi dan inovasi untuk layanan yang lebih bermakna.</em></h1>
+      <p class="lead">Portofolio personal ini merangkum dua prestasi saya: penghargaan sebagai Petugas Pelayanan Terbaik PST BPS Kabupaten Bengkulu Tengah Semester II 2025, serta tiga inovasi digital yang saya buat pada 2026 untuk pembinaan statistik sektoral.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#prestasi">Lihat prestasi <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="/inovasi-2026/">Jelajahi 3 inovasi 2026 <span aria-hidden="true">→</span></a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>2</dt><dd>Prestasi</dd></div>
+        <div><dt>3</dt><dd>Inovasi di 2026</dd></div>
+        <div><dt>2026</dt><dd>Tahun karya</dd></div>
+      </dl>
+    </div>
+
+    <aside class="profile-card" aria-label="Ringkasan portofolio M. Yais">
+      <div class="profile-top">
+        <span class="profile-avatar" aria-hidden="true">MY</span>
+        <div>
+          <p class="profile-role">Portofolio personal</p>
+          <p class="profile-name">M. Yais</p>
+          <p class="profile-org">{{ config.extra.instansi }}</p>
+        </div>
+      </div>
+      <ol class="profile-list">
+        <li>
+          <span class="profile-year">2025</span>
+          <span class="profile-item">
+            <strong>Petugas Pelayanan Terbaik PST</strong>
+            <span>Semester II · BPS Kabupaten Bengkulu Tengah</span>
+          </span>
+        </li>
+        <li>
+          <span class="profile-year">2026</span>
+          <span class="profile-item">
+            <strong>Tiga inovasi digital</strong>
+            <span>Simdasi KCDA · DatVisualizer · PSS Bengkulu Tengah</span>
+          </span>
+        </li>
+      </ol>
+      <p class="profile-foot">Prestasi · Inovasi · Pembinaan Statistik Sektoral</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-prestasi" id="prestasi">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Prestasi saya</p>
+      <h2 class="h2">Dua prestasi, satu komitmen untuk layanan yang lebih baik.</h2>
+      <p class="section-lead">Penghargaan di bidang pelayanan PST dan karya nyata berupa tiga inovasi digital yang dibuat pada 2026.</p>
+    </header>
+
+    <div class="prestasi-list">
+      <article class="prestasi-card prestasi-card-pdf" data-accent="amber" id="petugas-pelayanan-terbaik">
+        <div class="prestasi-copy">
+          <span class="prestasi-badge">Prestasi 01 · 2025</span>
+          <h3 class="prestasi-title">Petugas Pelayanan Terbaik PST BPS Kabupaten Bengkulu Tengah Semester II</h3>
+          <p class="prestasi-lead">Penghargaan atas dedikasi dan kualitas pelayanan di Pelayanan Statistik Terpadu (PST) BPS Kabupaten Bengkulu Tengah pada Semester II 2025.</p>
+          <div class="hero-actions prestasi-actions">
+            <a class="btn btn-accent" href="{{ pdf_bukti }}" download="2025-pemberian-penghargaan-petugas-layanan-pst-berprestasi.pdf">Unduh bukti dukung <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="{{ pdf_bukti }}" target="_blank" rel="noopener">Buka PDF di tab baru <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="prestasi-pdf">
+          <div class="pdf-frame">
+            <div class="pdf-bar">
+              <span class="pdf-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pdf-name">Bukti dukung · PDF</span>
+            </div>
+            <iframe src="{{ pdf_bukti }}#view=Fit&amp;navpanes=0&amp;toolbar=0" title="Pratinjau PDF bukti dukung Petugas Pelayanan Terbaik PST BPS Kabupaten Bengkulu Tengah Semester II 2025" loading="lazy"></iframe>
+          </div>
+        </div>
+      </article>
+
+      <article class="prestasi-card prestasi-card-inovasi" data-accent="teal" id="tiga-inovasi-2026">
+        <div class="prestasi-copy">
+          <span class="prestasi-badge">Prestasi 02 · 2026</span>
+          <h3 class="prestasi-title">Membuat 3 inovasi pada tahun 2026</h3>
+          <p class="prestasi-lead">Tiga inovasi digital yang saya buat pada 2026 untuk menjawab kebutuhan nyata pembinaan statistik sektoral di Kabupaten Bengkulu Tengah.</p>
+          <div class="hero-actions prestasi-actions">
+            <a class="btn btn-accent" href="/inovasi-2026/">Jelajahi 3 inovasi 2026 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="/inovasi/">Lihat ringkasan inovasi <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="prestasi-brief">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Portofolio Inovasi 2026</p>
+          <h4 class="brief-title">Tiga inovasi untuk data statistik yang <em>lebih bermakna.</em></h4>
+          <p class="brief-lead">Simdasi KCDA, DatVisualizer, dan PSS Bengkulu Tengah lahir dari kebutuhan nyata pembinaan statistik sektoral: data yang tertata, tersaji, dan terus tumbuh bersama kapasitas perangkat daerah.</p>
+          <ul class="brief-list">
+            {% for p in inovasi.pages %}
+            <li data-accent="{{ p.extra.accent }}">
+              <span class="brief-num">{{ p.extra.number }}</span>
+              <span><strong>{{ p.title }}</strong><small>{{ p.extra.kicker }}</small></span>
+            </li>
+            {% endfor %}
+          </ul>
+          <dl class="hero-stats brief-stats">
+            <div><dt>3</dt><dd>Inovasi digital</dd></div>
+            <div><dt>10</dt><dd>Tampilan terdokumentasi</dd></div>
+            <div><dt>1</dt><dd>Ekosistem pembinaan</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <p class="eyebrow eyebrow-light">Inovasi 2026</p>
+        <h2 class="h2">Lihat bagaimana ketiga inovasi bekerja.</h2>
+        <p>Masuk ke beranda inovasi untuk memahami peran, fungsi, dan manfaat Simdasi KCDA, DatVisualizer, dan PSS Bengkulu Tengah.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="/inovasi-2026/">Buka Beranda Inovasi 2026 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline-light" href="#top">Kembali ke atas</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
